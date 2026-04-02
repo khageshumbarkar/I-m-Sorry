@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>I'm Sorry, My Love 💕</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@600;700&family=Lato:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --blush: #fce4ec;
+        --rose: #f48fb1;
+        --deep-rose: #e91e8c;
+        --crimson: #c62828;
+        --petal: #ffd6e0;
+        --cream: #fff9fb;
+        --text-dark: #4a0020;
+        --text-mid: #880e4f;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        height: 100%;
+        font-family: "Lato", sans-serif;
+        background: var(--blush);
+        overflow-x: hidden;
+      }
+
+      /* ── Floating hearts background ── */
+      .hearts-bg {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+      }
+      .heart-float {
+        position: absolute;
+        font-size: 1.4rem;
+        opacity: 0;
+        animation: floatUp linear infinite;
+      }
+      @keyframes floatUp {
+        0% {
+          transform: translateY(0) rotate(-15deg) scale(0.8);
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.55;
+        }
+        90% {
+          opacity: 0.35;
+        }
+        100% {
+          transform: translateY(-110vh) rotate(15deg) scale(1.2);
+          opacity: 0;
+        }
+      }
+
+      /* ── Petals ── */
+      .petal-fall {
+        position: fixed;
+        top: -40px;
+        font-size: 1.2rem;
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0;
+        animation: petalDrop linear infinite;
+      }
+      @keyframes petalDrop {
+        0% {
+          transform: translateY(0) rotate(0deg);
+          opacity: 0;
+        }
+        5% {
+          opacity: 0.7;
+        }
+        95% {
+          opacity: 0.5;
+        }
+        100% {
+          transform: translateY(110vh) rotate(720deg);
+          opacity: 0;
+        }
+      }
+
+      /* ── Wrapper / pages ── */
+      .app {
+        position: relative;
+        z-index: 1;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .page {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 2.5rem 2rem;
+        max-width: 680px;
+        width: 100%;
+        animation: fadeIn 0.7s ease forwards;
+      }
+      .page.active {
+        display: flex;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ── Card ── */
+      .card {
+        background: rgba(255, 255, 255, 0.82);
+        backdrop-filter: blur(14px);
+        border: 1.5px solid rgba(244, 143, 177, 0.45);
+        border-radius: 28px;
+        padding: 3rem 2.5rem 2.5rem;
+        box-shadow:
+          0 8px 48px rgba(198, 40, 40, 0.13),
+          0 2px 12px rgba(244, 143, 177, 0.18);
+        width: 100%;
+        position: relative;
+        overflow: visible;
+      }
+
+      /* ── Decorative top ribbon ── */
+      .card::before {
+        content: "";
+        position: absolute;
+        top: -2px;
+        left: 10%;
+        right: 10%;
+        height: 4px;
+        background: linear-gradient(
+          90deg,
+          var(--rose),
+          var(--deep-rose),
+          var(--crimson),
+          var(--deep-rose),
+          var(--rose)
+        );
+        border-radius: 4px;
+      }
+
+      /* ── Corner hearts ── */
+      .card::after {
+        content: "💗";
+        position: absolute;
+        top: -20px;
+        right: 28px;
+        font-size: 2.2rem;
+        filter: drop-shadow(0 2px 6px rgba(198, 40, 40, 0.35));
+        animation: pulse 2s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.18);
+        }
+      }
+
+      /* ── Progress dots ── */
+      .progress {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        margin-bottom: 2rem;
+      }
+      .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--petal);
+        border: 2px solid var(--rose);
+        transition:
+          background 0.4s,
+          transform 0.4s;
+      }
+      .dot.filled {
+        background: var(--deep-rose);
+        transform: scale(1.25);
+      }
+
+      /* ── Typography ── */
+      .title-big {
+        font-family: "Dancing Script", cursive;
+        font-size: clamp(2rem, 7vw, 3.5rem);
+        color: var(--crimson);
+        line-height: 1.15;
+        margin-bottom: 0.6rem;
+        text-shadow: 0 2px 18px rgba(198, 40, 40, 0.18);
+      }
+      .subtitle {
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        color: var(--text-mid);
+        font-size: clamp(1rem, 3vw, 1.25rem);
+        margin-bottom: 1.8rem;
+        line-height: 1.5;
+      }
+      .question {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(1.1rem, 3.5vw, 1.55rem);
+        color: var(--text-dark);
+        font-weight: 700;
+        margin-bottom: 2.2rem;
+        line-height: 1.45;
+      }
+      .hint {
+        font-size: 0.82rem;
+        color: var(--rose);
+        margin-top: -1.2rem;
+        margin-bottom: 1.6rem;
+        font-style: italic;
+      }
+
+      /* ── Buttons ── */
+      .btn-group {
+        display: flex;
+        gap: 1.2rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        position: relative;
+        min-height: 60px;
+      }
+
+      .btn {
+        padding: 0.75rem 2.2rem;
+        border: none;
+        border-radius: 50px;
+        font-size: 1.05rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          transform 0.15s,
+          box-shadow 0.15s;
+        font-family: "Lato", sans-serif;
+        letter-spacing: 0.04em;
+        position: relative;
+      }
+      .btn:active {
+        transform: scale(0.95);
+      }
+
+      .btn-no {
+        background: linear-gradient(135deg, var(--deep-rose), var(--crimson));
+        color: #fff;
+        box-shadow: 0 4px 20px rgba(198, 40, 40, 0.35);
+      }
+      .btn-no:hover {
+        box-shadow: 0 6px 28px rgba(198, 40, 40, 0.5);
+        transform: scale(1.05);
+      }
+
+      .btn-yes {
+        background: var(--petal);
+        color: var(--text-mid);
+        border: 2px solid var(--rose);
+        box-shadow: 0 2px 12px rgba(244, 143, 177, 0.2);
+        position: absolute; /* will be repositioned by JS */
+        transition:
+          left 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+          top 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+          box-shadow 0.15s;
+      }
+
+      /* ── Intro page extras ── */
+      .big-emoji {
+        font-size: 4rem;
+        margin-bottom: 0.5rem;
+        display: block;
+        animation: bounce 2s ease-in-out infinite;
+      }
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-12px);
+        }
+      }
+
+      .start-btn {
+        margin-top: 2rem;
+        padding: 0.9rem 2.8rem;
+        background: linear-gradient(135deg, var(--deep-rose), var(--crimson));
+        color: #fff;
+        border: none;
+        border-radius: 50px;
+        font-size: 1.15rem;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 6px 28px rgba(198, 40, 40, 0.38);
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+        font-family: "Lato", sans-serif;
+        letter-spacing: 0.06em;
+      }
+      .start-btn:hover {
+        transform: scale(1.07);
+        box-shadow: 0 10px 36px rgba(198, 40, 40, 0.5);
+      }
+
+      /* ── Final / sorry page ── */
+      .sorry-card {
+        padding: 3.5rem 2.5rem;
+      }
+      .sorry-emoji {
+        font-size: 3.5rem;
+        margin-bottom: 0.8rem;
+        display: block;
+      }
+      .sorry-text {
+        font-family: "Dancing Script", cursive;
+        font-size: clamp(1.7rem, 6vw, 3rem);
+        color: var(--crimson);
+        margin-bottom: 1rem;
+      }
+      .sorry-para {
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        color: var(--text-mid);
+        font-size: 1.05rem;
+        line-height: 1.7;
+        margin-bottom: 0.75rem;
+      }
+      .hearts-rain {
+        font-size: 2rem;
+        letter-spacing: 8px;
+        margin: 1.2rem 0;
+        animation: pulse 1.5s ease-in-out infinite;
+      }
+
+      /* ── Ribbon banner ── */
+      .ribbon {
+        background: linear-gradient(90deg, var(--rose), var(--deep-rose));
+        color: #fff;
+        font-family: "Dancing Script", cursive;
+        font-size: 1.05rem;
+        padding: 0.45rem 1.4rem;
+        border-radius: 50px;
+        display: inline-block;
+        margin-top: 1.5rem;
+        box-shadow: 0 4px 16px rgba(233, 30, 140, 0.3);
+      }
+
+      /* sparkle burst on final page */
+      .sparkle {
+        position: absolute;
+        font-size: 1.5rem;
+        pointer-events: none;
+        animation: sparkleAnim 1.2s ease forwards;
+      }
+      @keyframes sparkleAnim {
+        0% {
+          transform: translate(0, 0) scale(0);
+          opacity: 1;
+        }
+        100% {
+          transform: translate(var(--tx), var(--ty)) scale(1.4);
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Floating hearts background -->
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <div class="app">
+      <!-- ═══════════════ INTRO PAGE ═══════════════ -->
+      <div class="page active" id="page-intro">
+        <div class="card">
+          <span class="big-emoji">💌</span>
+          <h1 class="title-big">Hey, My Love…</h1>
+          <p class="subtitle">
+            I know I've been distant these past few days,<br />
+            and I owe you so much more than just sorry (kisses...).<br />
+            But before I say it — let me ask you something…
+          </p>
+          <button class="start-btn" onclick="goTo('page-q1')">
+            Open my heart 💕
+          </button>
+        </div>
+      </div>
+
+      <!-- ═══════════════ Q1 ═══════════════ -->
+      <div class="page" id="page-q1">
+        <div class="card">
+          <div class="progress">
+            <div class="dot filled" id="d1"></div>
+            <div class="dot" id="d2"></div>
+            <div class="dot" id="d3"></div>
+          </div>
+          <p class="question">
+            Do you really think I didn't even miss you <br />in these 3–4 days?
+            🥺
+          </p>
+          <p class="hint">(Try clicking "Yes" — I dare you 😏)</p>
+          <div class="btn-group" id="group1">
+            <button class="btn btn-no" onclick="goTo('page-q2')">No 💕</button>
+            <button class="btn btn-yes" id="yes1">Yes</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════ Q2 ═══════════════ -->
+      <div class="page" id="page-q2">
+        <div class="card">
+          <div class="progress">
+            <div class="dot filled"></div>
+            <div class="dot filled" id="d2b"></div>
+            <div class="dot" id="d3b"></div>
+          </div>
+          <p class="question">Do you think I don't love you? 💔</p>
+          <p class="hint">(Go on, try clicking "Yes" again… )</p>
+          <div class="btn-group" id="group2">
+            <button class="btn btn-no" onclick="goTo('page-q3')">No 💖</button>
+            <button class="btn btn-yes" id="yes2">Yes</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════ Q3 ═══════════════ -->
+      <div class="page" id="page-q3">
+        <div class="card">
+          <div class="progress">
+            <div class="dot filled"></div>
+            <div class="dot filled"></div>
+            <div class="dot filled"></div>
+          </div>
+          <p class="question">
+            Do you think I didn't think of you<br />even once in these three
+            days? 😢
+          </p>
+          <p class="hint">(Last chance to click "Yes"…)</p>
+          <div class="btn-group" id="group3">
+            <button class="btn btn-no" onclick="goTo('page-sorry')">
+              No 🌹
+            </button>
+            <button class="btn btn-yes" id="yes3">Yes</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════ SORRY PAGE ═══════════════ -->
+      <div class="page" id="page-sorry">
+        <div class="card sorry-card" id="sorryCard">
+          <span class="sorry-emoji">🌹</span>
+          <p class="sorry-text">I'm so so sorry, my love.</p>
+          <div class="hearts-rain">💗 💕 💖 💗 💕</div>
+          <p class="sorry-para">
+            These past few days were messy,<br />
+            but not a single moment passed without thinking of you<br />
+            you were always there in my mind.
+          </p>
+          <p class="sorry-para">
+            You are the first thought when I wake up<br />
+            as uk the day starts with you bu... <br />
+            and the last thing I think of before I sleep.<br />
+            Distance in time is never distance in heart. 💓
+          </p>
+          <p class="sorry-para">
+            I promise to give you the time, the attention,<br />
+            and all the love you so beautifully deserve.
+          </p>
+          <div class="ribbon">Always yours 😚😚</div>
+        </div>
+      </div>
+    </div>
+    <!-- .app -->
+
+    <script>
+      // ─── Floating hearts & petals background ───────────────────────────────────
+      (function () {
+        const bg = document.getElementById("heartsBg");
+        const symbols = ["💕", "💗", "💖", "❤️", "🌸", "🌷", "✨", "💝", "💞"];
+        const petals = ["🌸", "🌺", "🌹", "🌷", "🏵️"];
+
+        for (let i = 0; i < 28; i++) {
+          const el = document.createElement("div");
+          el.className = "heart-float";
+          el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+          el.style.left = Math.random() * 100 + "vw";
+          el.style.fontSize = 0.9 + Math.random() * 1.4 + "rem";
+          el.style.animationDuration = 7 + Math.random() * 12 + "s";
+          el.style.animationDelay = Math.random() * 10 + "s";
+          bg.appendChild(el);
+        }
+        for (let i = 0; i < 14; i++) {
+          const el = document.createElement("div");
+          el.className = "petal-fall";
+          el.textContent = petals[Math.floor(Math.random() * petals.length)];
+          el.style.left = Math.random() * 100 + "vw";
+          el.style.animationDuration = 8 + Math.random() * 14 + "s";
+          el.style.animationDelay = Math.random() * 12 + "s";
+          bg.appendChild(el);
+        }
+      })();
+
+      // ─── Page navigation ───────────────────────────────────────────────────────
+      function goTo(id) {
+        document
+          .querySelectorAll(".page")
+          .forEach((p) => p.classList.remove("active"));
+        const target = document.getElementById(id);
+        target.classList.add("active");
+        // reset yes-button positions for new page
+        resetYesBtn(target.querySelector(".btn-yes"));
+        // sparkles on final page
+        if (id === "page-sorry") launchSparkles();
+      }
+
+      // ─── Runaway "Yes" button logic ────────────────────────────────────────────
+      function resetYesBtn(btn) {
+        if (!btn) return;
+        btn.style.position = "absolute";
+        btn.style.left = "";
+        btn.style.top = "";
+        btn.style.transform = "";
+      }
+
+      function makeRunaway(btnId) {
+        const btn = document.getElementById(btnId);
+        if (!btn) return;
+
+        // Initial placement relative to the btn-group
+        btn.style.position = "absolute";
+        placeNear(btn);
+
+        btn.addEventListener("mouseenter", () => moveAway(btn));
+        btn.addEventListener("mouseleave", () => placeNear(btn));
+
+        // Touch: on touch start also move
+        btn.addEventListener(
+          "touchstart",
+          (e) => {
+            e.preventDefault();
+            moveAway(btn);
+          },
+          { passive: false },
+        );
+      }
+
+      function placeNear(btn) {
+        const group = btn.closest(".btn-group");
+        const noBtn = group.querySelector(".btn-no");
+        const nR = noBtn.getBoundingClientRect();
+        const gR = group.getBoundingClientRect();
+        // Place Yes button to the right of No button, same vertical center
+        btn.style.left = nR.right - gR.left + 18 + "px";
+        btn.style.top =
+          nR.top - gR.top + nR.height / 2 - btn.offsetHeight / 2 + "px";
+      }
+
+      function moveAway(btn) {
+        const group = btn.closest(".btn-group");
+        const card = btn.closest(".card");
+        const cR = card.getBoundingClientRect();
+        const gR = group.getBoundingClientRect();
+        const margin = 16;
+
+        // Available width inside card relative to group origin
+        const maxX = cR.width - btn.offsetWidth - margin;
+        const maxY = cR.height - btn.offsetHeight - margin;
+
+        // Pick a random spot that is NOT near current position
+        let nx,
+          ny,
+          attempts = 0;
+        const curX = parseFloat(btn.style.left) || 0;
+        const curY = parseFloat(btn.style.top) || 0;
+
+        do {
+          nx = margin + Math.random() * (maxX - margin);
+          ny = margin + Math.random() * (maxY - margin);
+          attempts++;
+        } while (
+          Math.abs(nx - curX) < 80 &&
+          Math.abs(ny - curY) < 40 &&
+          attempts < 20
+        );
+
+        // Offset relative to group inside card
+        const offsetX = gR.left - cR.left;
+        const offsetY = gR.top - cR.top;
+
+        btn.style.left = nx - offsetX + "px";
+        btn.style.top = ny - offsetY + "px";
+      }
+
+      // Init all three yes buttons once DOM ready
+      window.addEventListener("load", () => {
+        ["yes1", "yes2", "yes3"].forEach((id) => makeRunaway(id));
+
+        // Re-init on page transitions (the buttons get re-queried from goTo)
+        // Actually we init lazily — on first hover the position resets fine.
+      });
+
+      // ─── Sparkle burst on sorry page ───────────────────────────────────────────
+      function launchSparkles() {
+        const card = document.getElementById("sorryCard");
+        const emojis = ["💗", "💖", "✨", "🌸", "💝", "🌹", "💕", "⭐"];
+        for (let i = 0; i < 22; i++) {
+          setTimeout(() => {
+            const s = document.createElement("div");
+            s.className = "sparkle";
+            s.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            const angle = Math.random() * 360;
+            const dist = 60 + Math.random() * 120;
+            s.style.setProperty("--tx", Math.cos(angle) * dist + "px");
+            s.style.setProperty("--ty", Math.sin(angle) * dist + "px");
+            s.style.left = 30 + Math.random() * 40 + "%";
+            s.style.top = 20 + Math.random() * 40 + "%";
+            card.appendChild(s);
+            setTimeout(() => s.remove(), 1300);
+          }, i * 60);
+        }
+      }
+    </script>
+  </body>
+</html>
